@@ -99,6 +99,10 @@ spec:
             secretKeyRef:
               name: fdk-community
               key: FDK_COMMUNITY_SERVICE_SMTP_HOSTNAME
+        {{- if .Values.DISCARD_MAIL }}
+        - name: DISCARD_MAIL
+          value: "true"
+        {{- end }}
         image: {{ required "Missing value DOCKER_IMAGE_NAME" .Values.DOCKER_IMAGE_NAME }}
         imagePullPolicy: Always
         name: fdk-cms-service
